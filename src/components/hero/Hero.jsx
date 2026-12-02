@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
+import { useNavigate } from "react-router-dom";
 import AICore from "./AICore";
 export default function Hero() {
+  const navigate = useNavigate();
   return (
     <section className="relative overflow-hidden pt-40 pb-24">
       <div className="mx-auto flex max-w-7xl flex-col-reverse items-center justify-between gap-20 px-6 lg:flex-row">
@@ -54,7 +56,10 @@ export default function Hero() {
             and write production-ready code.
           </p>
           <div className="mt-12 flex flex-wrap gap-5">
-            <button className="rounded-2xl bg-gradient-to-r from-cyan-400 to-violet-500 px-8 py-4 text-lg font-semibold text-white transition duration-300 hover:scale-105 hover:shadow-[0_0_50px_rgba(34,211,238,.45)]">
+            <button 
+              onClick={() => navigate("/login")}
+              className="rounded-2xl bg-gradient-to-r from-cyan-400 to-violet-500 px-8 py-4 text-lg font-semibold text-white transition duration-300 hover:scale-105 hover:shadow-[0_0_50px_rgba(34,211,238,.45)]"
+            >
               Start Creating
             </button>
             <div className="flex items-center gap-8 text-slate-400">

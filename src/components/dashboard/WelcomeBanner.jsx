@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 export default function WelcomeBanner({ user }) {
+  const navigate = useNavigate();
   return (
     <motion.section
       initial={{ opacity: 0, y: 25 }}
@@ -22,7 +24,9 @@ export default function WelcomeBanner({ user }) {
         productivity from one dashboard.
       </p>
 
-      <button className="mt-8 rounded-xl bg-cyan-400 px-7 py-4 font-bold text-black transition hover:scale-105">
+      <button 
+      onClick={() => navigate("/dashboard/chat")}
+      className="mt-8 rounded-xl bg-cyan-400 px-7 py-4 font-bold text-black transition hover:scale-105">
         Start Creating →
       </button>
     </motion.section>
